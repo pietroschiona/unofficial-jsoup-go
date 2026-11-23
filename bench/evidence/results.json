@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "threshold": 2.0,
+  "overall_speedup": 37.067108095830235,
+  "runs": 20,
+  "warmup": 2,
+  "machine": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "cpu": "",
+    "python": "3.14.4"
+  },
+  "results": [
+    {
+      "case": "attrs-dupe.html",
+      "source_median_s": 0.2145625105004001,
+      "target_median_s": 0.0057884880025085295,
+      "source_p95_s": 0.2646564210008364,
+      "target_p95_s": 0.007984280997334281,
+      "speedup": 37.067108095830235
+    },
+    {
+      "case": "foster-table.html",
+      "source_median_s": 0.2145132570003625,
+      "target_median_s": 0.005669859501722385,
+      "source_p95_s": 0.21475257800193503,
+      "target_p95_s": 0.008177184998203302,
+      "speedup": 37.833963422761684
+    },
+    {
+      "case": "entities-escaping.html",
+      "source_median_s": 0.26470816750043014,
+      "target_median_s": 0.03198881449861801,
+      "source_p95_s": 0.26509036700008437,
+      "target_p95_s": 0.03222329599884688,
+      "speedup": 8.275022743086216
+    }
+  ]
+}
