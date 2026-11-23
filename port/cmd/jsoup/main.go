@@ -1,0 +1,20 @@
+package main
+
+import (
+	"os"
+
+	"github.com/pietroschiona/unofficial-jsoup-go/jsoup"
+)
+
+func main() {
+	if len(os.Args) != 2 {
+		os.Stderr.WriteString("uso: jsoup <input.html>")
+		os.Exit(2)
+	}
+	raw, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		os.Stderr.WriteString(err.Error())
+		os.Exit(2)
+	}
+	os.Stdout.WriteString(jsoup.ParseHTML(raw))
+}

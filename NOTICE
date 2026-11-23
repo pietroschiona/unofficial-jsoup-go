@@ -1,0 +1,12 @@
+unofficial-jsoup-go
+Copyright (c) 2026 Pietro Schiona and contributors
+
+This product is an independent Go port of jsoup.
+
+Upstream: jsoup
+Copyright (c) 2009-2026 Jonathan Hedley <https://jsoup.org/>
+License: MIT
+Commit: d90d57521d931db7bf7ee464a4c0a1a9293db088 (1.24.2-SNAPSHOT)
+
+The upstream MIT license is reproduced in LICENSE. The port is distributed
+under the same MIT terms. See UPSTREAM.md for the ported files and the method.
