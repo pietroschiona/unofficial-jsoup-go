@@ -49,3 +49,5 @@ the recorded samples in `bench/evidence/results.json`.
   55.6× overall. The target times are bimodal (about 3.8 ms or 7.8 ms per
   case), so the ratio is unstable; treat the claim as "about 27×–56×" on this
   host and read the raw samples, not a single number.
+
+Canonical claim (source: `bench/PUBLIC.json`): **about 27×–56×**.

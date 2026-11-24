@@ -1,0 +1,9 @@
+{
+  "claim": "about 27x-56x",
+  "median": 27.5,
+  "observed": [27.5, 37.1, 55.6],
+  "metric": "wall",
+  "runs": 20,
+  "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 17",
+  "date": "2026-11-24"
+}
