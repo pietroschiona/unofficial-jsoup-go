@@ -1,6 +1,8 @@
 # Verify this port in 30 minutes
 
-You need: Go 1.25 or newer, and a JDK 17 (`javac`). Nothing else, no cache, no account.
+You need: Go 1.25 or newer, a Java 17+ runtime (`javac`) for the setup, and
+`git` — the gate records and re-checks `HEAD`. Nothing else, no cache, no
+account.
 
 1. Get the repository and enter it: `git clone <repository-url>`.
 2. Build the port and the reference driver once: `./verify.sh --setup`.
@@ -12,8 +14,10 @@ You need: Go 1.25 or newer, and a JDK 17 (`javac`). Nothing else, no cache, no a
 
 ## What the gate proves
 
-The port and the pinned upstream jar produce the same bytes on 25 documented
+The port and the pinned upstream jar produce the same bytes on 91 documented
 inputs. It does not prove the corpus is exhaustive: it is a declared sample.
+CSS selection, XML parsing and the `clean` safelists are covered by unit tests,
+not by the corpus.
 The speed number is in `bench/PUBLIC.json`, with the run data in
 `bench/evidence/results.json`.
 

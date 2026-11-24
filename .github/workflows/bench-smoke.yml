@@ -1,0 +1,32 @@
+# Smoke del benchmark: sanity, non una misura.
+#
+# Gira a mano su un runner GitHub condiviso. Serve a vedere che il bench
+# esegue end-to-end. I numeri di questo job NON vanno citati: la misura
+# pubblicata e' quella registrata in bench/HOST.md, sulla macchina li' descritta.
+name: bench smoke (sanity, not a measurement)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the benchmark once
+        run: ./bench/run.sh
+      - name: Say what this run is
+        run: |
+          echo "Sanity run on a shared GitHub runner."
+          echo "Non e' una misura: il numero pubblicato viene da bench/HOST.md."

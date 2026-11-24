@@ -1,10 +1,11 @@
 # Evidence
 
 Every number below has one command and one artifact. The hash is the SHA-256
-of the artifact, truncated to 16 hex characters; if the artifact changes
-without the manifest being updated, `scripts/build-evidence.py --check` fails.
+of the artifact, truncated to 16 hex characters: recompute it with
+`sha256sum <artifact>` and compare. There is no automated drift check in this
+repository; the comparison is a command you run, not a promise.
 
-Host: Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 17
+Host: Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 25 runtime (jsoup.jar class files major 61)
 
 | Claim | Command | Last run | Artifact | SHA-256 |
 |---|---|---|---|---|

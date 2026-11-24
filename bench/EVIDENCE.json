@@ -1,5 +1,5 @@
 {
-  "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 17",
+  "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 25 runtime (jsoup.jar class files major 61)",
   "entries": [
     {
       "claim": "about 27x-56x",

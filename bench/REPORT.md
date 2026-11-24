@@ -26,7 +26,8 @@ intrinsic property of the port.
 Overall median speedup: **27.54×** (floor 2.0×). Measured range across
 cases: **8.28×–28.13×**.
 
-Machine: Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 17. Raw samples:
+Machine: Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 25 runtime (the jar's class
+files are major 61, i.e. Java 17 target). Raw samples:
 [`evidence/results.json`](evidence/results.json).
 
 ## Reproduction

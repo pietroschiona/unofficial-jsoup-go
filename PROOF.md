@@ -47,7 +47,7 @@ not a guarantee for yours.
 
 - The shipped jar cannot be rebuilt byte for byte. The rebuild proves
   behavioural provenance, not byte-level reproduction (`bench/JAR-PROVENANCE.md`).
-- The corpus is a behaviour sample of 25 inputs, not the full jsoup test suite.
+- The corpus is a behaviour sample of 91 inputs, not the full jsoup test suite.
   Behaviour outside the corpus may differ; any difference is a bug.
 - The speedup is a single-machine measurement; see the limits in
   `bench/REPORT.md`.

@@ -19,7 +19,8 @@ safelists. The port is written in Go and uses only the standard library.
 
 ## How the reference corpus was recorded
 
-1. The 25 inputs were selected from jsoup's own tests and resources.
+1. The first 25 inputs were selected from jsoup's own tests and resources; the
+   corpus was later expanded to 91 cases from the same sources.
 2. Each expected output was produced by the upstream Java implementation
    through the `Demo` seam (`bench/Demo.java`) before the Go port existed.
 3. The expected bytes are checked into `testdata/expected` and are never

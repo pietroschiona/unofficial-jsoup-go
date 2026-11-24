@@ -31,7 +31,8 @@ including the exit code.
 
 ## Verify in five minutes
 
-Go 1.25 or newer and a Java 17 runtime for the recorded baseline. The first
+Go 1.25 or newer and a Java 17+ runtime for the recorded baseline (the recorded
+run used Java 25; the pinned jar targets Java 17). The first
 command builds the port, compiles the small Java driver against the pinned jar
 and records the toolchain state. It needs no network access; the jar is in the
 repository.
@@ -46,12 +47,16 @@ export PATH="$HOME/.local/go/bin:$PATH"
 There is no `--oracle` mode here: the baseline is a prebuilt jar that is not
 byte-reproducible. [bench/JAR-PROVENANCE.md](bench/JAR-PROVENANCE.md) records
 the jar's SHA-256, manifest, entry count and class file version, and a rebuild
-from the pinned source that reproduced all 25 outputs
-(`bench/evidence/rebuild/`). That is behavioural provenance, not a claim that
-the jar can be rebuilt byte for byte.
+from the pinned source that reproduced all 25 outputs of the corpus as it was
+then — the corpus has since grown to 91 cases (`bench/evidence/rebuild/`).
+That is behavioural provenance, not a claim that the jar can be rebuilt byte
+for byte.
 
-Neither command edits the repository. `--setup` writes only to
-`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-jsoup-go`.
+Neither command changes a tracked file. `--setup` builds the four binaries
+under `port/bin/` (gitignored) and writes the toolchain state to
+`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-jsoup-go`. The no-flag run compiles
+and runs the Go tests, so it needs a Go toolchain too; Java is needed only by
+`--setup`.
 `testdata/SHA256SUMS` records every input, expected output, the jar and the
 driver.
 
@@ -72,8 +77,9 @@ cd port && go build -trimpath -o bin/jsoup-go ./cmd/jsoup
 ./bin/jsoup-go ../testdata/corpus/attrs-dupe.html
 ```
 
-The same binary exposes CSS selection, XML parsing and the `clean` safelists;
-see `port/cmd` and [UPSTREAM.md](UPSTREAM.md).
+The commands in `port/cmd` expose the rest: `select` runs CSS selection, `xml`
+parses XML, `safety` applies the `clean` safelists, `jsoup` serializes HTML.
+See `port/cmd` and [UPSTREAM.md](UPSTREAM.md).
 
 ## Performance
 
@@ -93,7 +99,9 @@ Treat the number as one machine, one run, not a promise.
 
 - The jar is fixed by SHA-256 and cannot be rebuilt byte for byte; the rebuild
   in `bench/evidence/rebuild/` proves behaviour, not bytes.
-- The corpus is a behaviour sample of 25 inputs, not the full jsoup test suite.
+- The corpus is a behaviour sample of 91 inputs, not the full jsoup test suite.
+  CSS selection, XML parsing and the `clean` safelists are covered by unit
+  tests, not by the 91-case corpus.
 - The benchmark includes process startup on both sides.
 - This is a demonstration, not a drop-in replacement for every jsoup feature.
 

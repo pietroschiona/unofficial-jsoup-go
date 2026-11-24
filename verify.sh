@@ -8,8 +8,8 @@
 # compile at a pinned commit in a few seconds. `bench/JAR-PROVENANCE.md`
 # records what the jar is and what would be needed to rebuild it.
 #
-# Only --setup needs a Go and a Java toolchain. Everything else works from the
-# files in this repository.
+# Only --setup needs a Java toolchain. Both modes need Go: the no-flag run
+# compiles and runs the Go tests, and the cache is bound to the git HEAD.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$ROOT"
@@ -97,7 +97,7 @@ case "${1:-}" in
     echo "no --oracle mode: see bench/JAR-PROVENANCE.md" >&2
     exit 2 ;;
   --help|-h) usage ;;
-  "") check_cache; timeout 120 "$0" __run ;;
+  "") check_cache; timeout 600 "$0" __run ;;
   __run) run ;;
   *) usage; exit 2 ;;
 esac
