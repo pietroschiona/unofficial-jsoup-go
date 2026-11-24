@@ -8,15 +8,15 @@ import (
 	"unicode/utf8"
 )
 
-// Surrogati isolati: rappresentazione interna.
+// Lone surrogates: internal representation.
 //
-// Java conserva un surrogato isolato nella String (un char 0xDCAD e' un char
-// valido) e lo serializza come reference numerica. Go non ha una rune per
-// 0xD800-0xDFFF, quindi lo teniamo nella stringa in WTF-8 (3 byte,
-// E0|cp>>12, 0x80|cp>>6&0x3F, 0x80|cp&0x3F): vedi surrogate_test.go.
+// Java keeps a lone surrogate in the String (a 0xDCAD char is a valid char)
+// and serialises it as a numeric reference. Go has no rune for
+// 0xD800-0xDFFF, so we keep it in the string as WTF-8 (3 bytes,
+// E0|cp>>12, 0x80|cp>>6&0x3F, 0x80|cp&0x3F): see surrogate_test.go.
 //
-// writeCodepoint e' il rimpiazzo di strings.Builder.WriteRune per i codepoint
-// che arrivano da una reference numerica: WriteRune scriverebbe U+FFFD.
+// writeCodepoint replaces strings.Builder.WriteRune for codepoints that come
+// from a numeric reference: WriteRune would write U+FFFD.
 func writeCodepoint(sb *strings.Builder, cp rune) {
 	if cp >= 0xD800 && cp <= 0xDFFF {
 		sb.WriteByte(byte(0xE0 | (cp >> 12)))
@@ -27,8 +27,9 @@ func writeCodepoint(sb *strings.Builder, cp rune) {
 	sb.WriteRune(cp)
 }
 
-// codepointString e' writeCodepoint per chi accumula su stringa invece che su
-// Builder. Nel caso comune resta string(cp), che per l'ASCII non alloca.
+// codepointString is writeCodepoint for callers that accumulate into a string
+// rather than a Builder. The common case stays string(cp), which does not
+// allocate for ASCII.
 func codepointString(cp rune) string {
 	if cp >= 0xD800 && cp <= 0xDFFF {
 		var sb strings.Builder
@@ -38,9 +39,9 @@ func codepointString(cp rune) string {
 	return string(cp)
 }
 
-// nextCodepoint decodifica il primo codepoint di s accettando anche la forma
-// WTF-8 di un surrogato isolato, che utf8.DecodeRuneInString rifiuterebbe
-// come RuneError da un byte. Restituisce la rune e la sua larghezza in byte.
+// nextCodepoint decodes the first codepoint of s, accepting the WTF-8 form of
+// a lone surrogate too, which utf8.DecodeRuneInString would reject as a
+// RuneError from a single byte. It returns the rune and its width in bytes.
 func nextCodepoint(s string) (rune, int) {
 	if s == "" {
 		return 0, 0

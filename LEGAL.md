@@ -1,22 +1,22 @@
-# Licenza e distribuzione
+# Licence and distribution
 
-## Licenza in ingresso
+## Inbound licence
 
-**MIT** — jsoup, Copyright (c) 2009-2026 Jonathan Hedley. Il testo integrale è riprodotto
-verbatim in `LICENSE`; non è stato modificato.
+**MIT** — jsoup, Copyright (c) 2009-2026 Jonathan Hedley. The full text is reproduced verbatim in
+`LICENSE`; it has not been modified.
 
-## Licenza in uscita
+## Outbound licence
 
-**MIT**, la stessa del monte sorgente. Questo repository è un port indipendente in Go: non
-incorpora codice Java, riproduce il comportamento.
+**MIT**, the same as upstream. This repository is an independent Go port: it embeds no Java code,
+it reproduces the behaviour.
 
-## Obblighi
+## Obligations
 
-- Conservare il testo di licenza e l'avviso di copyright (`LICENSE`, `NOTICE`).
-- Non usare il nome «jsoup» per suggerire approvazione o affiliazione (`TRADEMARKS.md`).
-- Nessuna garanzia, come da testo MIT.
+- Keep the licence text and the copyright notice (`LICENSE`, `NOTICE`).
+- Do not use the name "jsoup" to suggest approval or affiliation (`TRADEMARKS.md`).
+- No warranty, as stated in the MIT text.
 
-## Uso commerciale
+## Commercial use
 
-Consentito senza condizioni ulteriori oltre agli obblighi sopra. La revisione legale non è
-richiesta per la licenza; resta consigliata prima di vendere un servizio che espone il marchio.
+Permitted without further conditions beyond the obligations above. A legal review is not required
+by the licence; it is still advisable before selling a service that uses the trademark.

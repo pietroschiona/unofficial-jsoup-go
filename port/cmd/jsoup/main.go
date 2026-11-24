@@ -11,7 +11,7 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		os.Stderr.WriteString("uso: jsoup <input.html>")
+		os.Stderr.WriteString("usage: jsoup <input.html>")
 		os.Exit(2)
 	}
 	raw, err := os.ReadFile(os.Args[1])

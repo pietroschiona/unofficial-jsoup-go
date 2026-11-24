@@ -5,30 +5,30 @@ package jsoup
 
 import "testing"
 
-// Contratto: surrogati isolati.
+// Contract: lone surrogates.
 //
-// Java ha String a 16 bit e `Character.toChars(0xDCAD)` restituisce il char
-// solitario 0xDCAD: il codepoint resta nel testo e `Entities.escape` lo vede
-// come non codificabile in UTF-8, quindi lo emette come reference numerica
-// (`&#xdcad;`). Fonte: `&#xDCAD` nei corpus (con o senza `;`).
+// Java has 16-bit Strings and `Character.toChars(0xDCAD)` returns the lone
+// char 0xDCAD: the codepoint stays in the text and `Entities.escape` treats it
+// as not encodable in UTF-8, so it emits it as a numeric reference
+// (`&#xdcad;`). Source: `&#xDCAD` in the corpus (with or without `;`).
 //
-// Go non ha rune per 0xD800-0xDFFF: `string(rune(0xDCAD))` e
-// `strings.Builder.WriteRune(0xDCAD)` scrivono in silenzio U+FFFD, ed e' il
-// difetto misurato dal test di divergenza (difetto 1).
+// Go has no runes for 0xD800-0xDFFF: `string(rune(0xDCAD))` and
+// `strings.Builder.WriteRune(0xDCAD)` silently write U+FFFD, and that is the
+// defect measured by the divergence test (defect 1).
 //
-// Rappresentazione scelta: **WTF-8**, cioe' UTF-8 esteso ai surrogati
-// (`ED A0 80`..`ED BF BF`, 3 byte). Motivi:
-//   - un surrogato non ha altra codifica in una stringa Go, che e' una
-//     sequenza di byte;
-//   - la larghezza in byte e' quella del code unit Java, quindi copia,
-//     slicing e confronti restano uno-a-uno;
-//   - il serializzatore la riconosce e riproduce `&#x<hex>;` come Java;
-//   - in *ingresso* la stessa sequenza resta rifiutata: `decodeUTF8` mima il
-//     decoder JDK e la sostituisce con U+FFFD (vedi il test di controllo).
+// Chosen representation: **WTF-8**, that is UTF-8 extended to surrogates
+// (`ED A0 80`..`ED BF BF`, 3 bytes). Reasons:
+//   - a surrogate has no other encoding in a Go string, which is a byte
+//     sequence;
+//   - its byte width is that of the Java code unit, so copying, slicing and
+//     comparisons stay one-to-one;
+//   - the serialiser recognises it and reproduces `&#x<hex>;` as Java does;
+//   - on *input* the same sequence stays rejected: `decodeUTF8` mimics the
+//     JDK decoder and substitutes U+FFFD (see the control test).
 //
-// Conseguenza da ricordare: un `for range` Go su testo contenente un
-// surrogato isolato produce tre RuneError. Chi itera il testo per trasformarlo
-// deve usare `nextCodepoint`/`writeCodepoint`.
+// Consequence to remember: a Go `for range` over text containing a lone
+// surrogate yields three RuneErrors. Anyone iterating the text to transform it
+// must use `nextCodepoint`/`writeCodepoint`.
 
 func TestLoneSurrogateReferenceInText(t *testing.T) {
 	// Output dell'oracle Java (jsoup.jar, commit d90d575) sullo stesso input.

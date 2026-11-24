@@ -5,9 +5,9 @@ package jsoup
 
 import "testing"
 
-// Contratto: TagSet.initHtmlDefault registra Tag.Data anche per `<script>` nel
-// namespace SVG. Senza il flag il serializzatore costruisce un TextNode e lo
-// escapa in uscita: `=>` diventa `=&gt;` (difetto 2, caso fuzz-2374).
+// Contract: TagSet.initHtmlDefault registers Tag.Data for `<script>` in the SVG
+// namespace too. Without the flag the serialiser builds a TextNode and escapes
+// it on output: `=>` becomes `=&gt;` (defect 2, fuzz case 2374).
 // Oracle: jsoup.jar, `<svg><script>a => b & c</script></svg>`.
 func TestSvgScriptDataNonEscapato(t *testing.T) {
 	got := ParseHTML([]byte("<svg><script>a => b & c</script></svg>"))
@@ -17,8 +17,8 @@ func TestSvgScriptDataNonEscapato(t *testing.T) {
 	}
 }
 
-// Controllo: il ramo HTML resta Data anche senza SVG, altrimenti il test sopra
-// passerebbe per il motivo sbagliato.
+// Control: the HTML branch stays Data without SVG too, otherwise the test
+// above would pass for the wrong reason.
 func TestHtmlScriptDataNonEscapato(t *testing.T) {
 	got := ParseHTML([]byte("<script>a => b & c</script>"))
 	want := `<html><head><script>a => b & c</script></head><body></body></html>`
@@ -27,10 +27,10 @@ func TestHtmlScriptDataNonEscapato(t *testing.T) {
 	}
 }
 
-// Contratto: ProcessingInstruction.outerHtmlHead scrive lo spazio dopo il
-// target sempre in sintassi HTML, anche quando la data e' vuota; in XML lo
-// scrive solo se la data non e' vuota (difetto 3, caso fuzz-399497256).
-// Oracle: jsoup.jar, `<p>x</p><?caption ?>` e `<p>x</p><?pi data?><?empty ?>`.
+// Contract: ProcessingInstruction.outerHtmlHead writes the space after the
+// target in HTML syntax even when the data is empty; in XML it writes it only
+// when the data is not empty (defect 3, fuzz case 399497256).
+// Oracle: jsoup.jar, `<p>x</p><?caption ?>` and `<p>x</p><?pi data?><?empty ?>`.
 func TestProcessingInstructionSpazioInHtml(t *testing.T) {
 	got := ParseHTML([]byte("<p>x</p><?caption ?>"))
 	want := `<html><head></head><body><p>x</p><?caption ?></body></html>`
