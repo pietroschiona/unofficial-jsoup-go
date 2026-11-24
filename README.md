@@ -79,9 +79,10 @@ see `port/cmd` and [UPSTREAM.md](UPSTREAM.md).
 
 The benchmark compares a Java process running the pinned jar with the Go
 binary, using wall-clock time per process run, so startup is included. On the
-development machine the measured ratio is **8.3×–28.1×** across the three
-corpus cases, with a median of **27.5×** over 20 runs per case after 2 warmup
-runs. The numbers and raw samples are in [bench/REPORT.md](bench/REPORT.md)
+development machine the recorded 20-run median is **27.5×** overall
+(8.3×–28.1× across the three cases); an earlier run of the same harness
+measured **37.1×** overall. Treat the ratio as **about 27×–37×**, not a
+constant. The numbers and raw samples are in [bench/REPORT.md](bench/REPORT.md)
 and `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)

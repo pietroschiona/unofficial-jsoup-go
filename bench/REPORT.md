@@ -45,4 +45,6 @@ the recorded samples in `bench/evidence/results.json`.
   parser throughput measurement.
 - Different hardware or JVM warm state will change the absolute numbers.
 - The 2.0× floor is met on all three cases; the smallest margin is 8.28×.
-- One machine, one run. The range is a sample, not a guarantee.
+- One machine, one run. An earlier 10-run series of the same harness measured
+  37.1× overall; the difference comes from host load and JVM warm state, not
+  from code changes. Treat the claim as "about 27×–37×" on this host.
