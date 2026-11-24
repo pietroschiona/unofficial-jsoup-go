@@ -1,0 +1,139 @@
+{
+  "generated": "2026-11-24",
+  "command": "sh bench/oracle.sh <case>",
+  "upstream": {
+    "repository": "https://github.com/jhy/jsoup",
+    "commit": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+    "files": {
+      "pom.xml": "bd649f82b78a7c9ca6aa0cfe6175854c2b1fe0b5a8842d08daff7404a4979934"
+    }
+  },
+  "runtime": "java 25 host runtime, jar classes major 61 (Java 17), jsoup.jar sha256 1f546fcfd479b1a11b370f0293cff12b9b551c1aa317126a3e4c6461093c29c2",
+  "cases": [
+    {
+      "case": "testdata/corpus/attrs-dupe.html",
+      "expected": "testdata/expected/attrs-dupe.html.out",
+      "sha256": "7d6b023034ce4de3a7b342fd8af1068790029a694acbf4e946740f32d24ef325"
+    },
+    {
+      "case": "testdata/corpus/attrs-newlines.html",
+      "expected": "testdata/expected/attrs-newlines.html.out",
+      "sha256": "3edf803fc0f10178d822244aa50739b7a3648e57e8363dbe5cf15a044dbf786b"
+    },
+    {
+      "case": "testdata/corpus/attrs-rough.html",
+      "expected": "testdata/expected/attrs-rough.html.out",
+      "sha256": "2805590bf921d432170179e71be001ffbcb58f73c3a7a570c414f2a0c6ecd564"
+    },
+    {
+      "case": "testdata/corpus/bom-utf8.html",
+      "expected": "testdata/expected/bom-utf8.html.out",
+      "sha256": "f726ed9fdb1c7bd6a8c0556c7b49bebffcebb17f3175903ad9f0c86759035d91"
+    },
+    {
+      "case": "testdata/corpus/comments-doctype.html",
+      "expected": "testdata/expected/comments-doctype.html.out",
+      "sha256": "1a96a7eba5e4c5cd2c0d5bf24a7118395bb89d13d455757015930e80270f3e02"
+    },
+    {
+      "case": "testdata/corpus/comments-resource.html",
+      "expected": "testdata/expected/comments-resource.html.out",
+      "sha256": "aa6da4b8b9488855c953c2b790651b417bd7df975f79817b115519ccdf711005"
+    },
+    {
+      "case": "testdata/corpus/entities-escaping.html",
+      "expected": "testdata/expected/entities-escaping.html.out",
+      "sha256": "90b2b8bbb04075343b2491446ec3fc176ecc1b1171ecab92e4aed3de0d8a5310"
+    },
+    {
+      "case": "testdata/corpus/entities-nosemi.html",
+      "expected": "testdata/expected/entities-nosemi.html.out",
+      "sha256": "900cf3a517e4d956866cc7bfc56e22bc77e55dd912d3df736dcdd1db88180936"
+    },
+    {
+      "case": "testdata/corpus/eof-1538.html",
+      "expected": "testdata/expected/eof-1538.html.out",
+      "sha256": "7242485c13fb577b221750544d524c987768147f72b21063034bce21350feb1f"
+    },
+    {
+      "case": "testdata/corpus/eof-garble.html",
+      "expected": "testdata/expected/eof-garble.html.out",
+      "sha256": "8b1850a55b3612f73ca0d9f803fefbf8a80499ef123e69b87cb8e3b50151fb59"
+    },
+    {
+      "case": "testdata/corpus/eof-malformed.html",
+      "expected": "testdata/expected/eof-malformed.html.out",
+      "sha256": "51f1c6a8bd740d55f25b92229c8f8ffa9b272d2dd9ef9ad61f5db9f9ac9568d6"
+    },
+    {
+      "case": "testdata/corpus/foster-table.html",
+      "expected": "testdata/expected/foster-table.html.out",
+      "sha256": "69df7fc2ace3feb241314f9af577662cae08cca16094a3b24bf8f31af9400378"
+    },
+    {
+      "case": "testdata/corpus/implicit-naked-td.html",
+      "expected": "testdata/expected/implicit-naked-td.html.out",
+      "sha256": "10f21179e28993039b1b395a454cd562ba9cae2684cf7bd511ba2db57534fbfe"
+    },
+    {
+      "case": "testdata/corpus/implicit-tags.html",
+      "expected": "testdata/expected/implicit-tags.html.out",
+      "sha256": "8480ca2572c2a668d0c29e1e01138d30300157fabaf8e49e46dd091a4138c444"
+    },
+    {
+      "case": "testdata/corpus/misnest-a-divs.html",
+      "expected": "testdata/expected/misnest-a-divs.html.out",
+      "sha256": "a395812629739b6cbc3d6d5d7adc3eff1f016105d35959d2e4884b81a3f3155c"
+    },
+    {
+      "case": "testdata/corpus/misnest-bi.html",
+      "expected": "testdata/expected/misnest-bi.html.out",
+      "sha256": "5bc186947020aefb703a64cff3befb58740ce0d0739b006d7da1ad7c46994c1d"
+    },
+    {
+      "case": "testdata/corpus/misnest-bp.html",
+      "expected": "testdata/expected/misnest-bp.html.out",
+      "sha256": "0fea6775445e52e1ca436985102e256633e4d105163c24ed6372c5d89c53ed58"
+    },
+    {
+      "case": "testdata/corpus/noscript-in-body.html",
+      "expected": "testdata/expected/noscript-in-body.html.out",
+      "sha256": "c099c3f4ea98711c82b168a41303f43aa37fed3dde7704b143a07e620a61e52e"
+    },
+    {
+      "case": "testdata/corpus/noscript-in-head.html",
+      "expected": "testdata/expected/noscript-in-head.html.out",
+      "sha256": "d0ad127d6d451355fb2b5b142c05cf234e6926f492c753b985a18e63e9b44b5e"
+    },
+    {
+      "case": "testdata/corpus/rcdata-textarea-lf.html",
+      "expected": "testdata/expected/rcdata-textarea-lf.html.out",
+      "sha256": "5854c17b18b664e60bc1ed21b4075e3763cbdedab4e8e4ad874f5982e7fb9281"
+    },
+    {
+      "case": "testdata/corpus/rcdata.html",
+      "expected": "testdata/expected/rcdata.html.out",
+      "sha256": "715eda8fdd1114e9b48bf8598965b96e5794325f71155998552ba8d4c8086705"
+    },
+    {
+      "case": "testdata/corpus/table-foster.html",
+      "expected": "testdata/expected/table-foster.html.out",
+      "sha256": "296ce1a901889c86c5950ac4a97295b220515140c937ce12ea0cdfae5ec7802a"
+    },
+    {
+      "case": "testdata/corpus/utf8-ed-a0-80.html",
+      "expected": "testdata/expected/utf8-ed-a0-80.html.out",
+      "sha256": "ea4125ce4fc88b97db52ceca8b087a561fdd70786106141014a40628ea52949a"
+    },
+    {
+      "case": "testdata/corpus/utf8-surrogate.html",
+      "expected": "testdata/expected/utf8-surrogate.html.out",
+      "sha256": "653cb96387de3562b36f6c23e4a09273fe96796d06d3482e36a6010408ba6fe9"
+    },
+    {
+      "case": "testdata/corpus/utf8-truncated.html",
+      "expected": "testdata/expected/utf8-truncated.html.out",
+      "sha256": "ea4125ce4fc88b97db52ceca8b087a561fdd70786106141014a40628ea52949a"
+    }
+  ]
+}

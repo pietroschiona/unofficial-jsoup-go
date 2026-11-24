@@ -1,6 +1,5 @@
 {
   "ok": true,
-  "threshold": 2.0,
   "overall_speedup": 37.067108095830235,
   "runs": 20,
   "warmup": 2,

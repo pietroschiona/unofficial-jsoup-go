@@ -1,0 +1,6 @@
+docker run --rm \
+  -v <source-checkout>:/src \
+  -v <maven-cache>:<maven-home>/.m2 \
+  -w /src \
+  maven:3.9-eclipse-temurin-17@sha256:c97d0fa42bed8c381518d76d7ca541ff5c6427b21fa93ac6fc4bd68ffb9a258d \
+  mvn -B -DskipTests package

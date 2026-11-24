@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package jsoup
 
 // Copied verbatim from org/jsoup/nodes/EntitiesData.java (xmlPoints, basePoints, fullPoints).

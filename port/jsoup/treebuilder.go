@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package jsoup
 
 // TreeBuilder + HtmlTreeBuilder, mirroring org/jsoup/parser/TreeBuilder.java and HtmlTreeBuilder.java.

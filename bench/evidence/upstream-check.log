@@ -1,0 +1,24 @@
+# Upstream check — unofficial-jsoup-go
+
+Checked: 2026-11-24
+
+- Repository: https://github.com/jhy/jsoup
+- Pinned commit in UPSTREAM.md: d90d57521d931db7bf7ee464a4c0a1a9293db088
+- Checkout HEAD: d90d57521d931db7bf7ee464a4c0a1a9293db088
+- Pin comparison: HEAD equals the pinned commit
+
+The baseline is a built jar, not a source file, so the pinned upstream file is
+the build recipe (`pom.xml`), which determines what Maven compiles.
+
+Command, run from the upstream checkout root:
+
+    sha256sum -c bench/evidence/upstream-files.sha256
+
+Output:
+
+    pom.xml: OK
+
+`bench/JAR-PROVENANCE.md` records what the jar is, and
+`bench/evidence/rebuild/` holds a rebuild from this commit whose output is
+byte-identical to all 25 expected files. The rebuilt jar itself has a
+different SHA-256, so the jar is not byte-reproducible; see the limits there.

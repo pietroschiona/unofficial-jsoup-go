@@ -13,11 +13,11 @@
 ## What was ported
 
 The Go packages under `port/jsoup` implement the behaviour exercised by the
-frozen corpus: HTML tokenization and tree building, entity handling, attribute
+reference corpus: HTML tokenization and tree building, entity handling, attribute
 normalization, serialization, CSS selection, XML parsing and the `clean`
 safelists. The port is written in Go and uses only the standard library.
 
-## How the corpus was frozen
+## How the reference corpus was recorded
 
 1. The 25 inputs were selected from jsoup's own tests and resources.
 2. Each expected output was produced by the upstream Java implementation
@@ -31,5 +31,5 @@ outside the corpus may differ.
 
 ## Known deviations
 
-Any deviation is a bug unless it is listed in this file. At the time of the
-freeze the 25 cases were byte-identical.
+Any deviation is a bug unless it is listed in this file. All 25 cases are
+byte-identical.

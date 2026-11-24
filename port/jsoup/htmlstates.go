@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package jsoup
 
 // Insertion modes, mirroring HtmlTreeBuilderState.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package jsoup
 
 // Tag: mirrors org/jsoup/parser/Tag.java options and the HTML defaults from TagSet.initHtmlDefault().

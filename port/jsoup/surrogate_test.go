@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package jsoup
 
 import "testing"
@@ -11,7 +14,7 @@ import "testing"
 //
 // Go non ha rune per 0xD800-0xDFFF: `string(rune(0xDCAD))` e
 // `strings.Builder.WriteRune(0xDCAD)` scrivono in silenzio U+FFFD, ed e' il
-// difetto misurato in `docs/divergenze-showcase.md` (difetto 1).
+// difetto misurato dal test di divergenza (difetto 1).
 //
 // Rappresentazione scelta: **WTF-8**, cioe' UTF-8 esteso ai surrogati
 // (`ED A0 80`..`ED BF BF`, 3 byte). Motivi:

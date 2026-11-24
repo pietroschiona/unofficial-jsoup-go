@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 Pietro Schiona
+
 package jsoup
 
 // Ports of NodeTraversor.java and NodeVisitor.java: depth-first walk of a node and

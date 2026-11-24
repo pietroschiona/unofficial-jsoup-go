@@ -40,7 +40,7 @@ for case in cases:
                     "source_p95_s": p95(src), "target_p95_s": p95(tgt),
                     "speedup": sm / tm if tm else float("inf")})
 overall = statistics.median(r["speedup"] for r in results)
-payload = {"runs": 10, "warmup": 2, "overall_speedup": overall,
+payload = {"runs": 20, "warmup": 2, "overall_speedup": overall,
            "machine": {"platform": platform.platform(), "python": platform.python_version()},
            "results": results}
 Path("bench/results.json").write_text(json.dumps(payload, indent=2) + "\n")

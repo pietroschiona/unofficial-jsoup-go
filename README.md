@@ -1,75 +1,106 @@
 # unofficial-jsoup-go
 
-An **unofficial, independent Go port** of [jsoup](https://jsoup.org/)'s HTML
-parser and serializer. Not affiliated with or endorsed by jsoup's author.
+An independent Go port of [jsoup](https://jsoup.org/)'s HTML parser and
+serializer, upstream `jhy/jsoup` @ `d90d575` (1.24.2-SNAPSHOT), MIT.
 
-- Upstream: `jhy/jsoup`, commit `d90d57521d931db7bf7ee464a4c0a1a9293db088`
-  (1.24.2-SNAPSHOT), MIT.
-- This repository: MIT, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
-- Scope: HTML parsing, serialization, CSS selection, XML parsing and the
-  `clean` safelists, exposed through four stdio commands.
-- Method: frozen corpus of 25 upstream-derived cases; the expected bytes come
-  from upstream jsoup, not from this port.
+This repository is MIT; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-## Why it exists
+## Not affiliated
 
-The showcase demonstrates a repeatable port method: a narrow, deterministic
-stdio seam, a corpus frozen before the port, and byte-for-byte comparison
-against the upstream implementation. It is a demonstration, not a drop-in
-replacement for every jsoup feature.
+This is an unofficial project. It is not affiliated with, endorsed by, or
+sponsored by jsoup's author. The name and logo belong to their owner; see
+[TRADEMARKS.md](TRADEMARKS.md). The ported work keeps its upstream copyright.
 
-## Build and test
+## How verification works
 
-Go 1.25 or newer, no third-party dependencies.
+```mermaid
+flowchart LR
+  A[input case] --> B[Go port]
+  A --> C[upstream jar]
+  B --> D[port output]
+  C --> E[expected output]
+  D --> F{byte compare}
+  E --> F
+  F -->|equal| G[PASS]
+  F -->|different| H[FAIL]
+```
 
-```bash
+Both sides receive the same input. The expected bytes were recorded from
+upstream jsoup before the port existed; the comparison is byte for byte,
+including the exit code.
+
+## Verify in five minutes
+
+Go 1.25 or newer and a Java 17 runtime for the recorded baseline. The first
+command builds the port, compiles the small Java driver against the pinned jar
+and records the toolchain state. It needs no network access; the jar is in the
+repository.
+
+```sh
 export PATH="$HOME/.local/go/bin:$PATH"
-cd port
-go build -trimpath -o bin/jsoup-go ./cmd/jsoup
-go test ./...
+./verify.sh --setup
+./verify.sh
+# OK unofficial-jsoup-go: 25/25
 ```
 
-The corpus test runs all 25 frozen cases:
+There is no `--oracle` mode here: the baseline is a prebuilt jar that is not
+byte-reproducible. [bench/JAR-PROVENANCE.md](bench/JAR-PROVENANCE.md) records
+the jar's SHA-256, manifest, entry count and class file version, and a rebuild
+from the pinned source that reproduced all 25 outputs
+(`bench/evidence/rebuild/`). That is behavioural provenance, not a claim that
+the jar can be rebuilt byte for byte.
 
-```bash
-cd port && go test -run TestFrozenCorpus -v
+Neither command edits the repository. `--setup` writes only to
+`${XDG_CACHE_HOME:-$HOME/.cache}/unofficial-jsoup-go`.
+`testdata/SHA256SUMS` records every input, expected output, the jar and the
+driver.
+
+## Use it
+
+```go
+import "github.com/pietroschiona/unofficial-jsoup-go/jsoup"
 ```
 
-## Commands
-
-```bash
-# HTML -> serialized HTML
-./port/bin/jsoup-go testdata/corpus/attrs-dupe.html
-
-# CSS select: first line = selector, rest = HTML
-printf 'p\ntext<p class=x>one</p><p>two</p>\n' | ./port/bin/select
-
-# XML -> serialized XML
-printf '<r><a>x</a></r>' | ./port/bin/xml
-
-# Safelist clean: first line = basic|simpleText|relaxed, rest = HTML
-printf 'basic\n<p onclick=x>ok <script>bad()</script></p>\n' | ./port/bin/safety
+```go
+out := jsoup.ParseHTML(html)
 ```
 
-## Benchmark
+Build the CLI, which reads a file or stdin and writes serialized HTML:
 
-`bench/` contains the upstream jar and the Java driver used as the baseline.
-The benchmark is local and serialized; the claim is only about this machine
-and this run.
-
-```bash
-make bench
+```sh
+cd port && go build -trimpath -o bin/jsoup-go ./cmd/jsoup
+./bin/jsoup-go ../testdata/corpus/attrs-dupe.html
 ```
 
-## License and provenance
+The same binary exposes CSS selection, XML parsing and the `clean` safelists;
+see `port/cmd` and [UPSTREAM.md](UPSTREAM.md).
 
-This is a derivative work of jsoup. jsoup is MIT-licensed; the port keeps the
-same license and preserves the upstream copyright notice in [NOTICE](NOTICE).
-Upstream commit, files and method are recorded in [UPSTREAM.md](UPSTREAM.md).
-The name "jsoup" and its logo belong to their owner; see
-[TRADEMARKS.md](TRADEMARKS.md).
+## Performance
 
-## Status
+<!-- TBD measure -->
+The benchmark compares a Java process running the pinned jar with the Go
+binary, using wall-clock time per process run, so startup is included. The
+measured ratio will be published as a range here and in
+[bench/REPORT.md](bench/REPORT.md); the chart is generated from
+`bench/evidence/results.json`.
 
-Private preview. No release, no package publication, no network access at
-runtime. The port is deterministic and writes only to stdout/stderr.
+![Measured speedup](docs/img/speedup.svg)
+
+Treat the number as one machine, one run, not a promise.
+
+## Limits
+
+- The jar is fixed by SHA-256 and cannot be rebuilt byte for byte; the rebuild
+  in `bench/evidence/rebuild/` proves behaviour, not bytes.
+- The corpus is a behaviour sample of 25 inputs, not the full jsoup test suite.
+- The benchmark includes process startup on both sides.
+- This is a demonstration, not a drop-in replacement for every jsoup feature.
+
+## Docs map
+
+- [PROOF.md](PROOF.md) — every claim and the command that checks it.
+- [UPSTREAM.md](UPSTREAM.md) — commit, files, what was ported and what was not.
+- [REVIEW.md](REVIEW.md) — what was checked, by the author, and known limits.
+- [bench/JAR-PROVENANCE.md](bench/JAR-PROVENANCE.md) — jar identity and rebuild.
+- [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
+- [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).

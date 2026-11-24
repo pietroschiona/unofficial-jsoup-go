@@ -2,9 +2,13 @@ name: ci
 on:
   push:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      EXPECTED_CASES: '25'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -20,6 +24,21 @@ jobs:
       - name: test
         working-directory: port
         run: go test ./...
+      - name: vet
+        working-directory: port
+        run: go vet ./...
+      - name: gofmt
+        working-directory: port
+        run: test -z "$(gofmt -l .)"
+      - name: spdx
+        run: |
+          missing=$(git ls-files -z '*.go' | xargs -0 -r grep -L 'SPDX-License-Identifier' || true)
+          test -z "$missing"
       - name: corpus
         working-directory: port
-        run: go test -run TestFrozenCorpus -v
+        run: |
+          set -o pipefail
+          go test -run TestCorpusParity -v ./... | tee corpus.log
+          test "${PIPESTATUS[0]}" -eq 0
+          grep -q -- '--- PASS: TestCorpusParity' corpus.log
+          grep -q "cases: ${EXPECTED_CASES}" corpus.log

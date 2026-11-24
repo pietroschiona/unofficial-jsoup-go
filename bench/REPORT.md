@@ -1,7 +1,7 @@
-# Bench — S0 jsoup (Linux, 2026-11-23)
+# Bench — jsoup HTML parser (Linux, 2026-11-23)
 
 **Claim:** on this machine, in this run, the Go port is faster than the Java
-baseline above the 2.0× threshold. This is an executional claim, not an
+baseline above the 2.0× floor. This is an executional claim, not an
 intrinsic property of the port.
 
 ## Method
@@ -23,19 +23,13 @@ intrinsic property of the port.
 | foster-table.html | 0.2145 s | 0.0057 s | 0.2148 s | 0.0082 s | **37.83×** |
 | entities-escaping.html | 0.2647 s | 0.0320 s | 0.2651 s | 0.0322 s | **8.28×** |
 
-Overall median speedup: **37.07×** (threshold 2.0×).
+Overall median speedup: **37.07×** (floor 2.0×).
 
 ## Reproduction
 
 ```bash
 export PATH="$HOME/.local/go/bin:$PATH"
-cd port && go build -trimpath -o bin/jsoup-go ./cmd/jsoup
-cd ..
-mkdir -p bench/evidence
-flock /tmp/showcase-bench.lock python3 ../showcase-factory/kit/bench.py \
-  --repo "$PWD" \
-  --contract ../showcase-factory/gates/s0-jsoup/showcase.json \
-  --out bench/evidence/results.json
+make bench
 ```
 
 ## Caveats
@@ -43,4 +37,4 @@ flock /tmp/showcase-bench.lock python3 ../showcase-factory/kit/bench.py \
 - Java and Go startup dominate the small inputs; the ratio is not a pure
   parser throughput measurement.
 - Different hardware or JVM warm state will change the absolute numbers.
-- The threshold is met on all three cases; the smallest margin is 8.28×.
+- The 2.0× floor is met on all three cases; the smallest margin is 8.28×.
