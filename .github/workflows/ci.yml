@@ -51,5 +51,5 @@ jobs:
         run: |
           ./verify.sh --setup
           ./verify.sh
-      - name: negative gate
+      - name: negative check
         run: ./scripts/verify-negative.sh

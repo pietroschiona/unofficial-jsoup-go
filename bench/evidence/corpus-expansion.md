@@ -9,7 +9,7 @@ it came from, and what is not in it.
 |---|---|
 | 25 curated cases | 20 curated cases + 71 upstream fixtures = 91 |
 | `EXPECTED_CASES=25` in `verify.sh` and `ci.yml` | `EXPECTED_CASES=91` in both |
-| gate line `OK unofficial-jsoup-go: 25/25` | `OK unofficial-jsoup-go: 91/91` |
+| check line `OK unofficial-jsoup-go: 25/25` | `OK unofficial-jsoup-go: 91/91` |
 
 Five of the original 25 curated files are byte-identical to upstream fixtures
 (`bom-utf8`, `eof-1538`, `comments-resource`, `entities-escaping`,
@@ -42,7 +42,7 @@ One upstream fixture is excluded: `fuzz-1580`.
   the output is at byte 6,133.
 - Both sides are deterministic: two runs of each produce the same bytes. So
   this is a real behavioural difference on malformed input, not flakiness.
-- It is not counted in the gate. Making it pass would mean changing the
+- It is not counted in the check. Making it pass would mean changing the
   decoder to count replacement characters the way Java does, which is a
   separate change with its own tests.
 

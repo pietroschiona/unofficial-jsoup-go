@@ -8,12 +8,11 @@ a human: no person has signed this repository, and nothing here should be read
 as a human endorsement. The agent could read and run commands but not modify
 the tree.
 
-Command, for anyone re-running it: `scripts/independent-review.sh <repo> <out>`
-in the private factory, or directly
+Command, for anyone re-running it:
 `codex exec -s read-only -C . "<the review prompt>"`. Reproducing the *checks*
 needs only `./verify.sh`.
 
-Scope: the working tree at the commit named below — corpus and gate, the
+Scope: the working tree at the commit named below — corpus and check, the
 benchmark evidence, the documentation claims, and the CI configuration.
 
 Limits: the agent did not re-run `bench/run.sh` end to end (about seven
@@ -28,7 +27,7 @@ CSS/XML/`clean` checks were spot samples. Those gaps are open, not closed.
    in `bench/REPORT.md`.
 2. The corpus exercises the HTML parser, not CSS selection, XML parsing or the
    `clean` safelists; `REVIEW.md` claimed otherwise and `VERIFY.md` now says so
-   plainly. **Fixed in the text, open in the gate.**
+   plainly. **Fixed in the text, open in the check.**
 3. `EVIDENCE.md` promised a `scripts/build-evidence.py --check` that was never
    committed. **Fixed**: the file now says the hash is recomputed by hand with
    `sha256sum`.
@@ -40,7 +39,7 @@ CSS/XML/`clean` checks were spot samples. Those gaps are open, not closed.
    `git` without saying so. **Fixed**: 600 s, and the prerequisite is named in
    `VERIFY.md`.
 7. `scripts/verify-negative.sh` was not in CI. **Fixed**: the workflow runs it
-   after the gate.
+   after the check.
 
 ## Checked
 

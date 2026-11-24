@@ -560,7 +560,7 @@
   "excluded": [
     {
       "case": "upstream fuzz 1580",
-      "reason": "input is not valid UTF-8 (first invalid byte at offset 155154); the Java decoder and the Go decoder replace malformed sequences with a different number of U+FFFD (744989 vs 745352), so the two outputs are not byte-identical on this input. Measured on 2026-11-24, both sides deterministic across runs. Documented in bench/evidence/corpus-expansion.md; the gate does not include it."
+      "reason": "input is not valid UTF-8 (first invalid byte at offset 155154); the Java decoder and the Go decoder replace malformed sequences with a different number of U+FFFD (744989 vs 745352), so the two outputs are not byte-identical on this input. Measured on 2026-11-24, both sides deterministic across runs. Documented in bench/evidence/corpus-expansion.md; the check does not include it."
     }
   ]
 }
