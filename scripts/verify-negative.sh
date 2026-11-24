@@ -2,8 +2,10 @@
 # Negative test: prove that the gate fails when the port output does not match.
 #
 # It copies the repository to a temporary directory, runs the real setup there,
-# then changes ONE expected output and the matching checksum line, so the
-# checksum layer passes and only the parity comparison can fail.
+# then swaps the built CLI for a wrapper that appends one byte to its output and
+# updates the recorded binary hash. Corpus, expected bytes and their checksums
+# stay untouched, so the unit test and the checksum layer pass and only the
+# shell byte comparison in verify.sh can fail.
 #
 # Exit 0  -> the failure was observed, with the parity message printed.
 # Exit 1  -> the gate stayed green, or failed for the wrong reason.
@@ -15,7 +17,10 @@ trap 'cd /; rm -rf "$TMP"' EXIT INT TERM
 
 cp -a "$ROOT/." "$TMP/repo"
 cd "$TMP/repo"
-# .git stays: the gate records and re-checks HEAD.
+# .git stays: the gate records and re-checks HEAD. The cache is private to this
+# run, so the real checkout's setup state is never touched.
+export XDG_CACHE_HOME="$TMP/cache"
+mkdir -p "$XDG_CACHE_HOME"
 
 if ! timeout 1800 ./verify.sh --setup >"$TMP/setup.log" 2>&1; then
   echo "NEGATIVE FAIL: setup did not complete" >&2
@@ -23,12 +28,20 @@ if ! timeout 1800 ./verify.sh --setup >"$TMP/setup.log" 2>&1; then
   exit 1
 fi
 
-expected=$(ls testdata/expected/*.out | head -n 1)
-printf 'x' >>"$expected"
-hash=$(sha256sum "$expected" | cut -d' ' -f1)
-awk -v p="$expected" -v h="$hash" '$2 == p { print h"  "$2; next } { print }' \
-  testdata/SHA256SUMS >"$TMP/sums"
-mv "$TMP/sums" testdata/SHA256SUMS
+bin=port/bin/jsoup-go
+[ -x "$bin" ] || { echo "NEGATIVE FAIL: setup did not produce $bin" >&2; exit 1; }
+mv "$bin" "$bin.real"
+{
+  printf '%s\n' '#!/bin/sh'
+  printf '%s\n' '"$0.real" "$@"'
+  printf '%s\n' 'code=$?'
+  printf '%s\n' "printf 'x'"
+  printf '%s\n' 'exit $code'
+} > "$bin"
+chmod +x "$bin"
+cache="$XDG_CACHE_HOME/unofficial-jsoup-go"
+mkdir -p "$cache"
+sha256sum "$bin" | awk '{print $1}' > "$cache/binary.sha256"
 
 set +e
 out=$(timeout 1800 ./verify.sh 2>&1)

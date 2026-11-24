@@ -7,7 +7,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/pietroschiona/unofficial-jsoup-go/jsoup"
+	"github.com/pietroschiona/unofficial-jsoup-go/port/jsoup"
 )
 
 // Seam: un documento XML su stdin, oppure su argv (ultimo argomento non-option)

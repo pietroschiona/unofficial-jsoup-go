@@ -27,7 +27,7 @@ Overall median speedup: **27.54×** (floor 2.0×). Measured range across
 cases: **8.28×–28.13×**.
 
 Machine: Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 25 runtime (the jar's class
-files are major 61, i.e. Java 17 target). Raw samples:
+files are major 61, i.e. Java 17 target). Recorded medians and p95:
 [`evidence/results.json`](evidence/results.json).
 
 ## Reproduction
@@ -37,8 +37,9 @@ export PATH="$HOME/.local/go/bin:$PATH"
 make bench
 ```
 
-`bench/run.sh` writes its own run to `bench/results.json`; compare it with
-the recorded samples in `bench/evidence/results.json`.
+`bench/run.sh` writes its own run to `bench/results.json`, with the per-run
+samples; compare its medians with the recorded ones in
+`bench/evidence/results.json`. It exits non-zero below the 2.0× floor.
 
 ## Caveats
 
@@ -49,6 +50,6 @@ the recorded samples in `bench/evidence/results.json`.
 - One machine, one run. Other runs of the same harness measured 37.1× and
   55.6× overall. The target times are bimodal (about 3.8 ms or 7.8 ms per
   case), so the ratio is unstable; treat the claim as "about 27×–56×" on this
-  host and read the raw samples, not a single number.
+  host, not a single number.
 
 Canonical claim (source: `bench/PUBLIC.json`): **about 27×–56×**.

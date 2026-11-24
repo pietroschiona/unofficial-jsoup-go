@@ -15,8 +15,8 @@ data. Non è un numero universale: senza host, un numero non è verificabile.
 
 ## File prodotti
 
-- `bench/results.json` — la run grezza (misure, non un claim).
-- `bench/evidence/results.json` — la stessa run conservata come evidenza.
+- `bench/results.json` — la run che `./bench/run.sh` scrive ogni volta: campioni per lato, mediane, p95, floor.
+- `bench/evidence/results.json` — la run **registrata** come evidenza: mediane e p95, hash in `EVIDENCE.md`.
 - `bench/PUBLIC.json` — la stringa pubblicata, derivata dalle run osservate.
 
 ## Come si riproduce

@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pietroschiona/unofficial-jsoup-go/jsoup"
+	"github.com/pietroschiona/unofficial-jsoup-go/port/jsoup"
 )
 
 // Seam: prima riga del file = selettore CSS, righe successive = HTML.

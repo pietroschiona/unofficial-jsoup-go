@@ -30,6 +30,11 @@ usage: ./verify.sh [--setup]
 EOF
 }
 
+source_hash() {
+  git ls-files -- port go.mod | grep -E '\.go$|^go\.mod$' \
+    | sort | xargs sha256sum | sha256sum | awk '{print $1}'
+}
+
 setup() {
   start=$(date +%s)
   command -v go >/dev/null 2>&1 || die "go not found in PATH"
@@ -42,15 +47,19 @@ setup() {
   javac --release 17 -cp bench/jsoup.jar -d "$CACHE/classes" bench/Demo.java
   sha256sum "$CACHE/classes/Demo.class" | awk '{print $1}' > "$CACHE/demo-class.sha256"
   sha256sum "$BIN" | awk '{print $1}' > "$CACHE/binary.sha256"
+  source_hash > "$CACHE/source.sha256"
   git rev-parse HEAD > "$CACHE/head"
   echo "setup_elapsed_s: $(( $(date +%s) - start ))"
 }
 
 check_cache() {
   [ -f "$CACHE/binary.sha256" ] && [ -f "$CACHE/head" ] && [ -f "$CACHE/demo-class.sha256" ] \
+    && [ -f "$CACHE/source.sha256" ] \
     || die "no setup in $CACHE; run ./verify.sh --setup first"
   [ "$(git rev-parse HEAD)" = "$(cat "$CACHE/head")" ] \
     || die "HEAD differs from setup; run ./verify.sh --setup"
+  [ "$(source_hash)" = "$(cat "$CACHE/source.sha256")" ] \
+    || die "source differs from setup; run ./verify.sh --setup"
   [ "$(sha256sum "$BIN" | awk '{print $1}')" = "$(cat "$CACHE/binary.sha256")" ] \
     || die "binary differs from setup; run ./verify.sh --setup"
   [ "$(sha256sum "$CACHE/classes/Demo.class" | awk '{print $1}')" = \

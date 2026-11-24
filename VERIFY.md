@@ -7,7 +7,9 @@ account.
 1. Get the repository and enter it: `git clone <repository-url>`.
 2. Build the port and the reference driver once: `./verify.sh --setup`.
 3. Run the gate: `./verify.sh`.
-   Expected last line: `OK unofficial-jsoup-go: 91/91`.
+   Expected: `OK unofficial-jsoup-go: 91/91`, then `elapsed_s:`.
+   If `go` is not on your PATH, put it there first:
+   `export PATH="$HOME/.local/go/bin:$PATH"`.
 4. Check the corpus checksums: `sha256sum -c testdata/SHA256SUMS`.
    Expected: every line ends with `OK`.
 5. Read `EVIDENCE.md`: every published number has its command and the hash of the artifact it came from.

@@ -25,8 +25,10 @@ flowchart LR
   F -->|different| H[FAIL]
 ```
 
-Both sides receive the same input. The expected bytes were recorded from
-upstream jsoup before the port existed; the comparison is byte for byte,
+Both sides receive the same input. The expected bytes were recorded by running
+the upstream jsoup code through its driver at the pinned commit; their hashes
+are in `testdata/SHA256SUMS`, and a rebuild from the pinned source can produce
+them again (`bench/evidence/rebuild/`). The comparison is byte for byte,
 including the exit code.
 
 ## Verify in five minutes
@@ -63,7 +65,7 @@ driver.
 ## Use it
 
 ```go
-import "github.com/pietroschiona/unofficial-jsoup-go/jsoup"
+import "github.com/pietroschiona/unofficial-jsoup-go/port/jsoup"
 ```
 
 ```go

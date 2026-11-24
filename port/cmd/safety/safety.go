@@ -14,7 +14,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/pietroschiona/unofficial-jsoup-go/jsoup"
+	"github.com/pietroschiona/unofficial-jsoup-go/port/jsoup"
 )
 
 func main() {

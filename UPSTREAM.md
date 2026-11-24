@@ -10,6 +10,15 @@
 | License | MIT |
 | Upstream copyright | Copyright (c) 2009-2026 Jonathan Hedley |
 
+## License check
+
+`LICENSE` is byte-identical to the upstream MIT text. Checked 2026-11-24:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/jhy/jsoup/d90d57521d931db7bf7ee464a4c0a1a9293db088/LICENSE | sha256sum
+# f5d724c5818010c61bff2e177f5b6452434bc054807522bf241940bca8b1d6b1
+```
+
 ## What was ported
 
 The Go packages under `port/jsoup` implement the behaviour exercised by the

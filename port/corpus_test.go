@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/pietroschiona/unofficial-jsoup-go/jsoup"
+	"github.com/pietroschiona/unofficial-jsoup-go/port/jsoup"
 )
 
 // TestCorpusParity is the acceptance seam: the same 91 inputs recorded from
