@@ -1,0 +1,17 @@
+{
+  "host": "Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 17",
+  "entries": [
+    {
+      "claim": "about 27x-56x",
+      "command": "./bench/run.sh",
+      "artifact": "bench/evidence/results.json",
+      "date": "2026-11-24"
+    },
+    {
+      "claim": "25/25 corpus cases identical",
+      "command": "./verify.sh",
+      "artifact": "testdata/SHA256SUMS",
+      "date": "2026-11-24"
+    }
+  ]
+}
