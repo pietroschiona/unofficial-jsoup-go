@@ -77,12 +77,12 @@ see `port/cmd` and [UPSTREAM.md](UPSTREAM.md).
 
 ## Performance
 
-<!-- TBD measure -->
 The benchmark compares a Java process running the pinned jar with the Go
-binary, using wall-clock time per process run, so startup is included. The
-measured ratio will be published as a range here and in
-[bench/REPORT.md](bench/REPORT.md); the chart is generated from
-`bench/evidence/results.json`.
+binary, using wall-clock time per process run, so startup is included. On the
+development machine the measured ratio is **8.3×–28.1×** across the three
+corpus cases, with a median of **27.5×** over 20 runs per case after 2 warmup
+runs. The numbers and raw samples are in [bench/REPORT.md](bench/REPORT.md)
+and `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
 
@@ -103,4 +103,5 @@ Treat the number as one machine, one run, not a promise.
 - [REVIEW.md](REVIEW.md) — what was checked, by the author, and known limits.
 - [bench/JAR-PROVENANCE.md](bench/JAR-PROVENANCE.md) — jar identity and rebuild.
 - [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
+- [HISTORY.md](HISTORY.md) — dated record of verification runs.
 - [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).

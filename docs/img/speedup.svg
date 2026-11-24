@@ -1,15 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img" aria-labelledby="t d">
-  <!-- source: bench/evidence/results.json; numbers are filled after the measurement -->
-  <title id="t">Speedup of the Go port over upstream jsoup Java</title>
-  <desc id="d">Two horizontal bars. Upstream is the baseline at 1.0 times. The Go port bar is marked pending until the benchmark is measured; the ratio will be written here and in bench/REPORT.md. This comparison includes process startup on both sides.</desc>
+  <!-- source: bench/evidence/results.json, run 2026-11-24 -->
+  <title id="t">Measured speedup of the Go port over upstream jsoup Java</title>
+  <desc id="d">Horizontal bar chart with a linear axis from 0 to 30 times. Three corpus cases: attrs-dupe 27.5 times, foster-table 28.1 times, entities-escaping 8.3 times. A dashed line marks upstream at 1.0 times. Wall clock per process run, startup included, 20 runs after 2 warmup runs on one machine.</desc>
   <rect width="640" height="240" fill="#ffffff"/>
-  <text x="24" y="36" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">HTML parse and serialize</text>
-  <text x="24" y="58" font-family="sans-serif" font-size="13" fill="#333333">Higher is better. Wall clock per process run.</text>
-  <text x="24" y="104" font-family="sans-serif" font-size="14" fill="#1a1a1a">upstream Java</text>
-  <rect x="24" y="114" width="240" height="26" fill="#4a5568"/>
-  <text x="274" y="133" font-family="sans-serif" font-size="14" fill="#1a1a1a">1.0&#215;</text>
-  <text x="24" y="176" font-family="sans-serif" font-size="14" fill="#1a1a1a">Go port</text>
-  <rect x="24" y="186" width="240" height="26" fill="none" stroke="#2f855a" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="274" y="205" font-family="sans-serif" font-size="14" fill="#1a1a1a">measurement pending</text>
-  <text x="24" y="232" font-family="sans-serif" font-size="11" fill="#555555">One machine, one run. See bench/REPORT.md for the measured range.</text>
+  <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">HTML parse and serialize</text>
+  <text x="24" y="56" font-family="sans-serif" font-size="13" fill="#333333">Speedup over upstream Java. Wall clock per process run, startup included.</text>
+
+  <line x1="170" y1="84" x2="170" y2="200" stroke="#999999" stroke-width="1"/>
+  <line x1="310" y1="84" x2="310" y2="200" stroke="#dddddd" stroke-width="1"/>
+  <line x1="450" y1="84" x2="450" y2="200" stroke="#dddddd" stroke-width="1"/>
+  <line x1="590" y1="84" x2="590" y2="200" stroke="#dddddd" stroke-width="1"/>
+  <text x="310" y="78" font-family="sans-serif" font-size="11" fill="#555555" text-anchor="middle">10&#215;</text>
+  <text x="450" y="78" font-family="sans-serif" font-size="11" fill="#555555" text-anchor="middle">20&#215;</text>
+  <text x="590" y="78" font-family="sans-serif" font-size="11" fill="#555555" text-anchor="middle">30&#215;</text>
+  <line x1="184" y1="84" x2="184" y2="200" stroke="#c53030" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="188" y="78" font-family="sans-serif" font-size="11" fill="#c53030">1&#215; upstream</text>
+
+  <text x="24" y="120" font-family="sans-serif" font-size="13" fill="#1a1a1a">attrs-dupe</text>
+  <rect x="170" y="104" width="385.6" height="22" fill="#2f855a"/>
+  <text x="549.6" y="120" font-family="sans-serif" font-size="13" fill="#ffffff" text-anchor="end">27.5&#215;</text>
+
+  <text x="24" y="156" font-family="sans-serif" font-size="13" fill="#1a1a1a">foster-table</text>
+  <rect x="170" y="140" width="393.8" height="22" fill="#2f855a"/>
+  <text x="557.8" y="156" font-family="sans-serif" font-size="13" fill="#ffffff" text-anchor="end">28.1&#215;</text>
+
+  <text x="24" y="192" font-family="sans-serif" font-size="13" fill="#1a1a1a">entities-escaping</text>
+  <rect x="170" y="176" width="115.9" height="22" fill="#2f855a"/>
+  <text x="291.9" y="192" font-family="sans-serif" font-size="13" fill="#1a1a1a">8.3&#215;</text>
+
+  <text x="24" y="224" font-family="sans-serif" font-size="11" fill="#555555">Median of 20 runs after 2 warmup runs, one machine. Raw samples: bench/evidence/results.json</text>
 </svg>

@@ -25,12 +25,14 @@ def p95(xs):
     xs = sorted(xs)
     return xs[max(0, math.ceil(0.95 * len(xs)) - 1)]
 
+RUNS = 20
+WARMUP = 2
 results = []
 for case in cases:
-    for _ in range(2):
+    for _ in range(WARMUP):
         run(source, case); run(target, case)
     src, tgt = [], []
-    for i in range(10):
+    for i in range(RUNS):
         if i % 2 == 0:
             src.append(run(source, case)); tgt.append(run(target, case))
         else:
@@ -40,7 +42,7 @@ for case in cases:
                     "source_p95_s": p95(src), "target_p95_s": p95(tgt),
                     "speedup": sm / tm if tm else float("inf")})
 overall = statistics.median(r["speedup"] for r in results)
-payload = {"runs": 20, "warmup": 2, "overall_speedup": overall,
+payload = {"runs": RUNS, "warmup": WARMUP, "overall_speedup": overall,
            "machine": {"platform": platform.platform(), "python": platform.python_version()},
            "results": results}
 Path("bench/results.json").write_text(json.dumps(payload, indent=2) + "\n")

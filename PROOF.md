@@ -36,7 +36,7 @@ behaviour on all 25 cases.
 
 | Step | Time |
 |---|---|
-| `./verify.sh --setup` | 4 s |
+| `./verify.sh --setup` | 2 s |
 | `./verify.sh` | 3 s |
 | rebuild in `bench/evidence/rebuild/` | 11 s with a warm Maven cache, 89 s cold |
 
