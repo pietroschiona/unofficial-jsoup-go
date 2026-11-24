@@ -31,5 +31,8 @@ outside the corpus may differ.
 
 ## Known deviations
 
-Any deviation is a bug unless it is listed in this file. All 25 cases are
-byte-identical.
+Any deviation is a bug unless it is listed in this file. All 91 cases are
+byte-identical. The 92nd input considered, upstream fuzz 1580, is not valid
+UTF-8 and the two decoders count replacement characters differently; it is
+excluded with the measurement in
+[bench/evidence/corpus-expansion.md](bench/evidence/corpus-expansion.md).

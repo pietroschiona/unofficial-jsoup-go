@@ -40,7 +40,7 @@ repository.
 export PATH="$HOME/.local/go/bin:$PATH"
 ./verify.sh --setup
 ./verify.sh
-# OK unofficial-jsoup-go: 25/25
+# OK unofficial-jsoup-go: 91/91
 ```
 
 There is no `--oracle` mode here: the baseline is a prebuilt jar that is not

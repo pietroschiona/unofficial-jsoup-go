@@ -9,7 +9,7 @@ repository. Commands are relative to the repository root.
 |---|---|---|---|---|
 | 1 | The port builds and its unit tests pass | `cd port && go test ./...` | exit 0 | the Go code compiles and its own tests pass |
 | 2 | The recorded files are the ones that were reviewed | `sha256sum -c testdata/SHA256SUMS` | every line `OK` | corpus, expected outputs, jar and driver have not changed |
-| 3 | All 25 cases are byte-identical to the recorded outputs | `./verify.sh` | `OK unofficial-jsoup-go: 25/25` | the port reproduces every recorded case |
+| 3 | All 91 cases are byte-identical to the recorded outputs | `./verify.sh` | `OK unofficial-jsoup-go: 91/91` | the port reproduces every recorded case |
 | 4 | The pinned upstream source reproduces the recorded outputs | see `bench/JAR-PROVENANCE.md` | rebuild, then compare | the jar's behaviour is not an accident of one build |
 | 5 | The benchmark can be re-run | `make bench` | writes `bench/results.json` | the measurement in `bench/REPORT.md` is reproducible on your machine |
 
@@ -17,7 +17,7 @@ repository. Commands are relative to the repository root.
 toolchains). There is no `--oracle` mode: the baseline is a prebuilt jar that
 is not byte-reproducible. Claim 4 is the rebuild recorded in
 `bench/evidence/rebuild/`, which produced a different jar with identical
-behaviour on all 25 cases.
+behaviour on every case that existed when it was run.
 
 ## Provenance
 

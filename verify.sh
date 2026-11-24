@@ -2,7 +2,7 @@
 # Independent verification for unofficial-jsoup-go.
 #
 #   ./verify.sh --setup   one-time build and Java driver compilation
-#   ./verify.sh           unit tests + checksums + 25 corpus cases
+#   ./verify.sh           unit tests + checksums + 91 corpus cases
 #
 # There is no --oracle mode: the baseline is a prebuilt jar, not source you can
 # compile at a pinned commit in a few seconds. `bench/JAR-PROVENANCE.md`
@@ -16,8 +16,8 @@ cd "$ROOT"
 
 REPO=unofficial-jsoup-go
 BIN=port/bin/jsoup-go
-CASES_GLOB='testdata/corpus/*.html'
-EXPECTED_CASES=25
+CASES_GLOB='testdata/corpus/*'
+EXPECTED_CASES=91
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/$REPO"
 
 die() { echo "FAIL: $*" >&2; exit 1; }

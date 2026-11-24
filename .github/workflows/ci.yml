@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      EXPECTED_CASES: '25'
+      EXPECTED_CASES: '91'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
