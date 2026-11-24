@@ -36,8 +36,8 @@ behaviour on every case that existed when it was run.
 
 | Step | Time |
 |---|---|
-| `./verify.sh --setup` | 2 s |
-| `./verify.sh` | 3 s |
+| `./verify.sh --setup` | 3 s |
+| `./verify.sh` | 38 s with a warm Go build cache, 101 s cold |
 | rebuild in `bench/evidence/rebuild/` | 11 s with a warm Maven cache, 89 s cold |
 
 These are wall-clock times on one machine; they show the order of magnitude,

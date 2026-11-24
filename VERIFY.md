@@ -4,12 +4,16 @@ You need: Go 1.25 or newer, a Java 17+ runtime (`javac`) for the setup, and
 `git` — the check records and re-checks `HEAD`. Nothing else, no cache, no
 account.
 
-1. Get the repository and enter it: `git clone <repository-url>`.
+1. Get the repository and enter it:
+   `git clone https://github.com/pietroschiona/unofficial-jsoup-go`.
 2. Build the port and the reference driver once: `./verify.sh --setup`.
+   `go` is not on the PATH of a stock machine; put it there with
+   `export PATH="$HOME/.local/go/bin:$PATH"`.
 3. Run the check: `./verify.sh`.
    Expected: `OK unofficial-jsoup-go: 91/91`, then `elapsed_s:`.
-   If `go` is not on your PATH, put it there first:
-   `export PATH="$HOME/.local/go/bin:$PATH"`.
+   The first run is slow — about 100 s from a cold Go build cache, because the
+   suite compiles and runs 91 cases plus the unit tests. Later runs are about
+   40 s.
 4. Check the corpus checksums: `sha256sum -c testdata/SHA256SUMS`.
    Expected: every line ends with `OK`.
 5. Read `EVIDENCE.md`: every published number has its command and the hash of the artifact it came from.
