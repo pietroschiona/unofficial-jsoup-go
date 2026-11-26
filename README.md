@@ -90,7 +90,7 @@ binary, using wall-clock time per process run, so startup is included. On the
 development machine the recorded 20-run median is **27.5×** overall
 (8.3×–28.1× across the three cases); two other runs of the same harness
 measured **37.1×** and **55.6×** overall. Treat the ratio as **about 27×–56×**,
-not a constant. The numbers and raw samples are in
+not a constant. Measured 2026-11-24. The numbers and raw samples are in
 [bench/REPORT.md](bench/REPORT.md) and `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
@@ -104,6 +104,10 @@ Treat the number as one machine, one run, not a promise.
 - The corpus is a behaviour sample of 91 inputs, not the full jsoup test suite.
   CSS selection, XML parsing and the `clean` safelists are covered by unit
   tests, not by the 91-case corpus.
+- One upstream input considered for the corpus, jsoup fuzz 1580, is not valid
+  UTF-8 and the two decoders count replacement characters differently; it is
+  excluded, with the measurement in
+  [bench/evidence/corpus-expansion.md](bench/evidence/corpus-expansion.md).
 - The benchmark includes process startup on both sides.
 - This is a demonstration, not a drop-in replacement for every jsoup feature.
 
