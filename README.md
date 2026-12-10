@@ -1,6 +1,7 @@
 # unofficial-jsoup-go
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8) ![verified 91/91](https://img.shields.io/badge/verified-91%2F91-brightgreen)
+[![CI](https://github.com/pietroschiona/unofficial-jsoup-go/actions/workflows/ci.yml/badge.svg)](https://github.com/pietroschiona/unofficial-jsoup-go/actions/workflows/ci.yml)
 
 An independent Go port of [jsoup](https://jsoup.org/)'s HTML parser and
 serializer, upstream `jhy/jsoup` @ `d90d575` (1.24.2-SNAPSHOT), MIT.
