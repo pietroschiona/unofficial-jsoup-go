@@ -5,8 +5,10 @@ The two charts in `docs/img/` are generated, not drawn.
 ## Input and output
 
 Input: `bench/evidence/results.json` (the recorded run) and `bench/PUBLIC.json`
-(the published claim). `scripts/charts.py` reads the evidence file; the public
-claim is documentation context and is not plotted.
+(the published claim). `scripts/charts.py` reads the evidence file and
+cross-checks the public claim against it (metric, runs and median); on
+disagreement it fails closed and writes nothing. The claim is checked, not
+plotted.
 
 Output: `docs/img/speedup.svg` (speedup per case, with the acceptance floor)
 and `docs/img/latency.svg` (upstream and Go latency per case). Both use the

@@ -103,10 +103,10 @@ other observed runs are in `bench/PUBLIC.json`. The method and the raw samples
 are in [bench/REPORT.md](bench/REPORT.md) and `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
-Speedup per case over upstream; source: `bench/evidence/results.json`; one machine, one measurement, not a promise of speedup.
+Speedup on the three benchmark inputs; the 91/91 corpus above is the correctness check. Source: `bench/evidence/results.json`; one machine, one measurement, not a promise of speedup.
 
 ![Latency per case](docs/img/latency.svg)
-Median upstream and Go latency per case in milliseconds; source: `bench/evidence/results.json`; one machine, one measurement, lower is better.
+Median upstream and Go latency per benchmark input in milliseconds; source: `bench/evidence/results.json`; one machine, one measurement, lower is better.
 
 ## Limits
 
