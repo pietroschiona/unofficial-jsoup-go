@@ -3,8 +3,8 @@
 
 Standard library only. Every plotted value, tick, label and footer line comes
 from the evidence file; the numeric basis of bench/PUBLIC.json (metric, runs,
-median) is cross-checked so the published claim cannot drift from the
-measurement. No timestamp, environment
+median) is cross-checked, so a stale published number fails closed. The claim
+text itself is not parsed. No timestamp, environment
 value or absolute path reaches the output, so the same evidence always
 produces byte-identical files.
 
@@ -205,8 +205,6 @@ def nice_axis(maximum: float, label_px: float) -> tuple[list[float], float]:
             if intervals < 2 or intervals > 6:
                 continue
             limit = intervals * step
-            if maximum / limit > 0.9:
-                continue
             if maximum / limit * PLOT_W + 8 + label_px > PLOT_W:
                 continue
             ticks = [index * step for index in range(intervals + 1)]

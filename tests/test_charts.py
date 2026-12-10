@@ -29,6 +29,12 @@ class AxisTest(unittest.TestCase):
         )
         self.assertEqual(limit, 400.0)
 
+    def test_renderable_axis_is_not_refused(self):
+        for maximum, expected in ((9.1, ["0", "2", "4", "6", "8", "10"]),
+                                  (3.7, ["0", "1", "2", "3", "4"])):
+            ticks, _limit = charts.nice_axis(maximum, 28.0)
+            self.assertEqual([charts.tick_label(tick) for tick in ticks], expected)
+
     def test_unfittable_axis_fails_closed(self):
         with self.assertRaises(charts.ChartError):
             charts.nice_axis(100000.0, 70.0)
