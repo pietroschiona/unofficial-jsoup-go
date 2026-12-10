@@ -34,7 +34,7 @@ charts-check:
 	$(PY) scripts/charts.py --check
 
 charts-test:
-	$(PY) -m unittest discover -s tests -p 'test_charts.py'
+	PYTHONDONTWRITEBYTECODE=1 $(PY) -m unittest discover -s tests -p 'test_charts.py'
 
 verify: charts-check charts-test
 	./verify.sh

@@ -1,3 +1,6 @@
 port/bin/
 bench/classes/
 bench/results.json
+
+__pycache__/
+*.pyc
