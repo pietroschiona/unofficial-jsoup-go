@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="chart-title chart-desc">
+  <rect width="720" height="340" fill="#ffffff"/>
+  <title id="chart-title">Latency per case: upstream vs Go port</title>
+  <desc id="chart-desc">Paired horizontal bar chart of 3 cases: attrs-dupe.html: upstream 214.6 ms, Go port 7.8 ms; foster-table.html: upstream 214.6 ms, Go port 7.6 ms; entities-escaping.html: upstream 264.8 ms, Go port 32.0 ms. Median of 20 runs after 2 warmup; lower is better.</desc>
+  <text x="24.0" y="28.0" font-size="17.0" font-weight="bold" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>Latency per case: upstream vs Go port</text>
+  <text x="24.0" y="48.0" font-size="12.0" fill="#666666" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>median of 20 runs after 2 warmup; lower is better</text>
+  <rect x="24.0" y="60" width="10" height="10" fill="#f47230"/>
+  <text x="40.0" y="69.0" font-size="11.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>upstream</text>
+  <rect x="128.0" y="60" width="10" height="10" fill="#257de0"/>
+  <text x="144.0" y="69.0" font-size="11.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>Go port</text>
+  <line x1="192.0" y1="84.0" x2="192.0" y2="276.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="192.0" y="76.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>0</text>
+  <line x1="357.2" y1="84.0" x2="357.2" y2="276.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="357.2" y="76.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>100</text>
+  <line x1="522.5" y1="84.0" x2="522.5" y2="276.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="522.5" y="76.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>200</text>
+  <line x1="687.7" y1="84.0" x2="687.7" y2="276.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="687.7" y="76.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>300</text>
+  <text x="24.0" y="128.0" font-size="12.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>attrs-dupe.html</text>
+  <path d="M 192.0 111.0 H 542.6 Q 546.6 111.0 546.6 115.0 V 119.0 Q 546.6 123.0 542.6 123.0 H 192.0 Z" fill="#f47230"/>
+  <path d="M 192.0 125.0 H 200.9 Q 204.9 125.0 204.9 129.0 V 133.0 Q 204.9 137.0 200.9 137.0 H 192.0 Z" fill="#257de0"/>
+  <text x="552.6" y="121.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>214.6 ms</text>
+  <text x="210.9" y="135.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>7.8 ms</text>
+  <text x="24.0" y="184.0" font-size="12.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>foster-table.html</text>
+  <path d="M 192.0 167.0 H 542.6 Q 546.6 167.0 546.6 171.0 V 175.0 Q 546.6 179.0 542.6 179.0 H 192.0 Z" fill="#f47230"/>
+  <path d="M 192.0 181.0 H 200.6 Q 204.6 181.0 204.6 185.0 V 189.0 Q 204.6 193.0 200.6 193.0 H 192.0 Z" fill="#257de0"/>
+  <text x="552.6" y="177.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>214.6 ms</text>
+  <text x="210.6" y="191.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>7.6 ms</text>
+  <text x="24.0" y="240.0" font-size="12.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>entities-escaping.html</text>
+  <path d="M 192.0 223.0 H 625.5 Q 629.5 223.0 629.5 227.0 V 231.0 Q 629.5 235.0 625.5 235.0 H 192.0 Z" fill="#f47230"/>
+  <path d="M 192.0 237.0 H 240.9 Q 244.9 237.0 244.9 241.0 V 245.0 Q 244.9 249.0 240.9 249.0 H 192.0 Z" fill="#257de0"/>
+  <text x="635.5" y="233.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>264.8 ms</text>
+  <text x="250.9" y="247.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>32.0 ms</text>
+  <text x="24.0" y="326.0" font-size="10.5" fill="#666666" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>Median of 20 runs after 2 warmup runs · source: bench/evidence/results.json</text>
+</svg>

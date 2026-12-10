@@ -23,3 +23,15 @@ bench: build
 clean:
 	rm -f port/bin/jsoup-go port/bin/select port/bin/xml port/bin/safety
 	rm -rf bench/classes bench/results.json
+
+PY ?= python3
+.PHONY: charts charts-check verify
+
+charts:
+	$(PY) scripts/charts.py
+
+charts-check:
+	$(PY) scripts/charts.py --check
+
+verify: charts-check
+	./verify.sh

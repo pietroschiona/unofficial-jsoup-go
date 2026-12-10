@@ -1,32 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img" aria-labelledby="t d">
-  <!-- source: bench/evidence/results.json, run 2026-11-24 -->
-  <title id="t">Measured speedup of the Go port over upstream jsoup Java</title>
-  <desc id="d">Horizontal bar chart with a linear axis from 0 to 30 times. Three corpus cases: attrs-dupe 27.5 times, foster-table 28.1 times, entities-escaping 8.3 times. A dashed line marks upstream at 1.0 times. Wall clock per process run, startup included, 20 runs after 2 warmup runs on one machine.</desc>
-  <rect width="640" height="240" fill="#ffffff"/>
-  <text x="24" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">HTML parse and serialize</text>
-  <text x="24" y="56" font-family="sans-serif" font-size="13" fill="#333333">Speedup over upstream Java. Wall clock per process run, startup included.</text>
-
-  <line x1="170" y1="84" x2="170" y2="200" stroke="#999999" stroke-width="1"/>
-  <line x1="310" y1="84" x2="310" y2="200" stroke="#dddddd" stroke-width="1"/>
-  <line x1="450" y1="84" x2="450" y2="200" stroke="#dddddd" stroke-width="1"/>
-  <line x1="590" y1="84" x2="590" y2="200" stroke="#dddddd" stroke-width="1"/>
-  <text x="310" y="78" font-family="sans-serif" font-size="11" fill="#555555" text-anchor="middle">10&#215;</text>
-  <text x="450" y="78" font-family="sans-serif" font-size="11" fill="#555555" text-anchor="middle">20&#215;</text>
-  <text x="590" y="78" font-family="sans-serif" font-size="11" fill="#555555" text-anchor="middle">30&#215;</text>
-  <line x1="184" y1="84" x2="184" y2="200" stroke="#c53030" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="188" y="78" font-family="sans-serif" font-size="11" fill="#c53030">1&#215; upstream</text>
-
-  <text x="24" y="120" font-family="sans-serif" font-size="13" fill="#1a1a1a">attrs-dupe</text>
-  <rect x="170" y="104" width="385.6" height="22" fill="#2f855a"/>
-  <text x="549.6" y="120" font-family="sans-serif" font-size="13" fill="#ffffff" text-anchor="end">27.5&#215;</text>
-
-  <text x="24" y="156" font-family="sans-serif" font-size="13" fill="#1a1a1a">foster-table</text>
-  <rect x="170" y="140" width="393.8" height="22" fill="#2f855a"/>
-  <text x="557.8" y="156" font-family="sans-serif" font-size="13" fill="#ffffff" text-anchor="end">28.1&#215;</text>
-
-  <text x="24" y="192" font-family="sans-serif" font-size="13" fill="#1a1a1a">entities-escaping</text>
-  <rect x="170" y="176" width="115.9" height="22" fill="#2f855a"/>
-  <text x="291.9" y="192" font-family="sans-serif" font-size="13" fill="#1a1a1a">8.3&#215;</text>
-
-  <text x="24" y="224" font-family="sans-serif" font-size="11" fill="#555555">Median of 20 runs after 2 warmup runs, one machine. Raw samples: bench/evidence/results.json</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" role="img" aria-labelledby="chart-title chart-desc">
+  <rect width="720" height="326" fill="#ffffff"/>
+  <title id="chart-title">Measured speedup over upstream</title>
+  <desc id="chart-desc">Horizontal bar chart of 3 cases: attrs-dupe.html: 27.5 times; foster-table.html: 28.1 times; entities-escaping.html: 8.3 times. wall clock per process run, startup included, median of 20 runs after 2 warmup runs on one machine. Acceptance floor 2.0 times.</desc>
+  <text x="24.0" y="28.0" font-size="17.0" font-weight="bold" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>Measured speedup over upstream</text>
+  <text x="24.0" y="48.0" font-size="12.0" fill="#666666" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>wall clock per process run, startup included · median of 20 runs</text>
+  <line x1="192.0" y1="76.0" x2="192.0" y2="262.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="192.0" y="68.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>0</text>
+  <line x1="344.7" y1="76.0" x2="344.7" y2="262.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="344.7" y="68.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>10</text>
+  <line x1="497.5" y1="76.0" x2="497.5" y2="262.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="497.5" y="68.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>20</text>
+  <line x1="650.2" y1="76.0" x2="650.2" y2="262.0" stroke="#e8e8e8" stroke-width="1"/>
+  <text x="650.2" y="68.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>30</text>
+  <line x1="222.5" y1="76.0" x2="222.5" y2="262.0" stroke="#6b7280" stroke-width="1"/>
+  <text x="222.5" y="278.0" font-size="11.0" fill="#666666" text-anchor="middle" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>acceptance floor 2.0×</text>
+  <text x="24.0" y="117.0" font-size="12.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>attrs-dupe.html</text>
+  <path d="M 192.0 103.0 H 608.6 Q 612.6 103.0 612.6 107.0 V 119.0 Q 612.6 123.0 608.6 123.0 H 192.0 Z" fill="#257de0"/>
+  <text x="618.6" y="117.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>27.5×</text>
+  <text x="24.0" y="173.0" font-size="12.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>foster-table.html</text>
+  <path d="M 192.0 159.0 H 617.6 Q 621.6 159.0 621.6 163.0 V 175.0 Q 621.6 179.0 617.6 179.0 H 192.0 Z" fill="#257de0"/>
+  <text x="627.6" y="173.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>28.1×</text>
+  <text x="24.0" y="229.0" font-size="12.0" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>entities-escaping.html</text>
+  <path d="M 192.0 215.0 H 314.4 Q 318.4 215.0 318.4 219.0 V 231.0 Q 318.4 235.0 314.4 235.0 H 192.0 Z" fill="#257de0"/>
+  <text x="324.4" y="229.0" font-size="11.5" fill="#191919" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>8.3×</text>
+  <text x="24.0" y="312.0" font-size="10.5" fill="#666666" text-anchor="start" font-family='-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>Median of 20 runs after 2 warmup runs · source: bench/evidence/results.json</text>
 </svg>

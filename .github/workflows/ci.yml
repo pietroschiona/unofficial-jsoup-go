@@ -29,6 +29,8 @@ jobs:
       - name: test
         working-directory: port
         run: go test ./...
+      - name: charts match evidence
+        run: python3 scripts/charts.py --check
       - name: vet
         working-directory: port
         run: go vet ./...

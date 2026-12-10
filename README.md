@@ -1,5 +1,7 @@
 # unofficial-jsoup-go
 
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8) ![verified 91/91](https://img.shields.io/badge/verified-91%2F91-brightgreen)
+
 An independent Go port of [jsoup](https://jsoup.org/)'s HTML parser and
 serializer, upstream `jhy/jsoup` @ `d90d575` (1.24.2-SNAPSHOT), MIT.
 
@@ -10,6 +12,15 @@ This repository is MIT; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 This is an unofficial project. It is not affiliated with, endorsed by, or
 sponsored by jsoup's author. The name and logo belong to their owner; see
 [TRADEMARKS.md](TRADEMARKS.md). The ported work keeps its upstream copyright.
+
+## Proof at a glance
+
+| Cases | Median | Floor | Date | Host |
+| --- | --- | --- | --- | --- |
+| 91/91 | 27.5× (20 runs) | 2.0× | 2026-11-24 | Linux 7.0.0-43-generic x86_64, Go 1.25.1, Java 25 runtime (jsoup.jar class files major 61) |
+
+Cases: `./verify.sh`. Median, runs, date and host: `bench/PUBLIC.json`.
+Floor: `bench/evidence/results.json`.
 
 ## How verification works
 
@@ -86,16 +97,16 @@ See `port/cmd` and [UPSTREAM.md](UPSTREAM.md).
 ## Performance
 
 The benchmark compares a Java process running the pinned jar with the Go
-binary, using wall-clock time per process run, so startup is included. On the
-development machine the recorded 20-run median is **27.5×** overall
-(8.3×–28.1× across the three cases); two other runs of the same harness
-measured **37.1×** and **55.6×** overall. Treat the ratio as **about 27×–56×**,
-not a constant. Measured 2026-11-24. The numbers and raw samples are in
-[bench/REPORT.md](bench/REPORT.md) and `bench/evidence/results.json`.
+binary, using wall-clock time per process run, so startup is included. Treat
+the ratio as **about 27x-56x**, not a constant; the published claim and the
+other observed runs are in `bench/PUBLIC.json`. The method and the raw samples
+are in [bench/REPORT.md](bench/REPORT.md) and `bench/evidence/results.json`.
 
 ![Measured speedup](docs/img/speedup.svg)
+Speedup per case over upstream; source: `bench/evidence/results.json`; one machine, one measurement, not a promise of speedup.
 
-Treat the number as one machine, one run, not a promise.
+![Latency per case](docs/img/latency.svg)
+Median upstream and Go latency per case in milliseconds; source: `bench/evidence/results.json`; one machine, one measurement, lower is better.
 
 ## Limits
 
@@ -119,4 +130,6 @@ Treat the number as one machine, one run, not a promise.
 - [bench/JAR-PROVENANCE.md](bench/JAR-PROVENANCE.md) — jar identity and rebuild.
 - [bench/REPORT.md](bench/REPORT.md) — method, per-case numbers, caveats.
 - [HISTORY.md](HISTORY.md) — dated record of verification runs.
+- [scripts/charts.py](scripts/charts.py) — regenerates and checks both SVGs from the evidence.
+- [docs/CHARTS.md](docs/CHARTS.md) — chart inputs, drift check and what the charts do not prove.
 - [LICENSE](LICENSE), [NOTICE](NOTICE), [TRADEMARKS.md](TRADEMARKS.md).
