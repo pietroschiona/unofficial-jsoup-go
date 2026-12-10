@@ -2,8 +2,9 @@
 """Generate the two benchmark SVGs from bench/evidence/results.json.
 
 Standard library only. Every plotted value, tick, label and footer line comes
-from the evidence file; bench/PUBLIC.json is cross-checked so the published
-claim cannot drift from the recorded measurement. No timestamp, environment
+from the evidence file; the numeric basis of bench/PUBLIC.json (metric, runs,
+median) is cross-checked so the published claim cannot drift from the
+measurement. No timestamp, environment
 value or absolute path reaches the output, so the same evidence always
 produces byte-identical files.
 
@@ -53,7 +54,7 @@ FONT = "-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 METHODS = {
     "wall": "wall clock per process run, startup included",
-    "loop_ns": "in-process loop, nanoseconds per iteration",
+    "loop_ns": "in-process loop, startup excluded",
 }
 LABELS = {
     "speedup": "speedup.svg",
@@ -97,7 +98,7 @@ def load_json(path: Path, label: str) -> dict:
     return data
 
 
-def load() -> tuple[list[tuple[str, float, float, float]], int, int, float, str, int | None]:
+def load() -> tuple[list[tuple[str, float, float, float]], int, int, float, str, int | None, int | None]:
     data = load_json(EVIDENCE, EVIDENCE_LABEL)
     if data.get("ok") is not True:
         raise ChartError("evidence ok is not true")
@@ -113,6 +114,7 @@ def load() -> tuple[list[tuple[str, float, float, float]], int, int, float, str,
     if metric not in METHODS:
         raise ChartError("unsupported metric")
     scenario_counts = []
+    repeat_counts = []
 
     raw = data.get("results")
     if not isinstance(raw, list) or not raw:
@@ -135,12 +137,22 @@ def load() -> tuple[list[tuple[str, float, float, float]], int, int, float, str,
             if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
                 raise ChartError(f"invalid {where}.scenarios")
             scenario_counts.append(count)
+        repeat = item.get("repeat")
+        if repeat is not None:
+            if isinstance(repeat, bool) or not isinstance(repeat, int) or repeat <= 0:
+                raise ChartError(f"invalid {where}.repeat")
+            repeat_counts.append(repeat)
         rows.append((case, speedup, source, target))
     scenarios = None
     if scenario_counts:
         if len(set(scenario_counts)) != 1:
             raise ChartError("inconsistent scenarios across results")
         scenarios = scenario_counts[0]
+    repeat = None
+    if repeat_counts:
+        if len(set(repeat_counts)) != 1:
+            raise ChartError("inconsistent repeat across results")
+        repeat = repeat_counts[0]
 
     public = load_json(PUBLIC, PUBLIC_LABEL)
     for name in ("claim", "date", "host"):
@@ -162,7 +174,7 @@ def load() -> tuple[list[tuple[str, float, float, float]], int, int, float, str,
     for index, value in enumerate(observed):
         positive(value, f"PUBLIC.observed[{index}]")
 
-    return rows, runs, warmup, floor, metric, scenarios
+    return rows, runs, warmup, floor, metric, scenarios, repeat
 
 
 def statistics_median(values) -> float:
@@ -178,8 +190,6 @@ def fmt(value: float) -> str:
 
 
 def tick_label(value: float) -> str:
-    if value >= 1:
-        return str(int(round(value)))
     return f"{value:g}"
 
 
@@ -201,8 +211,7 @@ def nice_axis(maximum: float, label_px: float) -> tuple[list[float], float]:
                 continue
             ticks = [index * step for index in range(intervals + 1)]
             return ticks, limit
-    step = maximum / 4.0
-    return [index * step for index in range(5)], maximum
+    raise ChartError(f"cannot fit a round axis for maximum {maximum:g}")
 
 
 def bar_path(left: float, top: float, right: float, height: float, radius: float = 4.0) -> str:
@@ -240,6 +249,16 @@ def escape(value: str) -> str:
         .replace(">", "&gt;")
         .replace('"', "&quot;")
     )
+
+
+def workload_suffix(scenarios: int | None, repeat: int | None) -> str:
+    if scenarios and repeat:
+        return f" · {scenarios} scenarios × {repeat} repeats"
+    if scenarios:
+        return f" · {scenarios} scenarios"
+    if repeat:
+        return f" · {repeat} repeats"
+    return ""
 
 
 def chart_height(rows: int) -> float:
@@ -283,13 +302,12 @@ def footer_line(runs: int, warmup: int, extra: str) -> str:
     )
 
 
-def speedup_svg(rows, runs, warmup, floor, metric, scenarios) -> str:
+def speedup_svg(rows, runs, warmup, floor, metric, scenarios, repeat) -> str:
     height = chart_height(len(rows))
     subtitle = f"{METHODS[metric]} · median of {runs} runs"
-    if scenarios:
-        subtitle += f" · {scenarios} scenarios per run"
+    subtitle += workload_suffix(scenarios, repeat)
     maximum = max(max(row[1] for row in rows), floor)
-    label_px = max(6.2 * len(f"{fmt(row[1])}×") for row in rows)
+    label_px = max(7.0 * len(f"{fmt(row[1])}×") for row in rows)
     ticks, limit = nice_axis(maximum, label_px)
 
     lines = open_lines("Measured speedup over upstream", subtitle, height)
@@ -321,13 +339,15 @@ def speedup_svg(rows, runs, warmup, floor, metric, scenarios) -> str:
     return "\n".join(lines) + "\n"
 
 
-def latency_svg(rows, runs, warmup, floor, metric, scenarios) -> str:
+def latency_svg(rows, runs, warmup, floor, metric, scenarios, repeat) -> str:
     height = chart_height(len(rows))
     subtitle = "milliseconds · lower is better"
-    if scenarios:
-        subtitle += f" · {scenarios} scenarios per run"
+    subtitle += workload_suffix(scenarios, repeat)
     maximum = max(max(row[2], row[3]) for row in rows) * 1000.0
-    label_px = max(6.2 * len(f"{fmt(row[2] * 1000.0)} ms") for row in rows)
+    label_px = max(
+        7.0 * max(len(f"{fmt(row[2] * 1000.0)} ms"), len(f"{fmt(row[3] * 1000.0)} ms"))
+        for row in rows
+    )
     ticks, limit = nice_axis(maximum, label_px)
 
     lines = open_lines("Latency per case: upstream vs Go port", subtitle, height)
@@ -359,10 +379,10 @@ def latency_svg(rows, runs, warmup, floor, metric, scenarios) -> str:
 
 
 def build() -> dict[str, str]:
-    rows, runs, warmup, floor, metric, scenarios = load()
+    rows, runs, warmup, floor, metric, scenarios, repeat = load()
     return {
-        LABELS["speedup"]: speedup_svg(rows, runs, warmup, floor, metric, scenarios),
-        LABELS["latency"]: latency_svg(rows, runs, warmup, floor, metric, scenarios),
+        LABELS["speedup"]: speedup_svg(rows, runs, warmup, floor, metric, scenarios, repeat),
+        LABELS["latency"]: latency_svg(rows, runs, warmup, floor, metric, scenarios, repeat),
     }
 
 

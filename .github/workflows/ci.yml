@@ -31,6 +31,8 @@ jobs:
         run: go test ./...
       - name: charts match evidence
         run: python3 scripts/charts.py --check
+      - name: charts unit tests
+        run: python3 -m unittest discover -s tests -p 'test_charts.py'
       - name: vet
         working-directory: port
         run: go vet ./...

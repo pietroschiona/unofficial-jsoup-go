@@ -51,3 +51,8 @@ warmup, with wall-clock time per process run, startup included. They are not a
 promise of speedup on another host, workload or version. `bench/PUBLIC.json`
 records the published claim and the other observed runs; `bench/REPORT.md`
 records the method and the caveats.
+
+## Unit tests
+
+`make charts-test` runs `tests/test_charts.py`: fractional tick labels, the
+fail-closed axis, and byte-identical output across two builds. CI runs it.

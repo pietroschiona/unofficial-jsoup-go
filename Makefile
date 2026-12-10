@@ -25,7 +25,7 @@ clean:
 	rm -rf bench/classes bench/results.json
 
 PY ?= python3
-.PHONY: charts charts-check verify
+.PHONY: charts charts-check charts-test verify
 
 charts:
 	$(PY) scripts/charts.py
@@ -33,5 +33,8 @@ charts:
 charts-check:
 	$(PY) scripts/charts.py --check
 
-verify: charts-check
+charts-test:
+	$(PY) -m unittest discover -s tests -p 'test_charts.py'
+
+verify: charts-check charts-test
 	./verify.sh
